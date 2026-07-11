@@ -17,6 +17,15 @@
 class Solution {
 
     public int maxDepth(TreeNode root) {
-        return 0;
+
+        //handles edge case
+        if (root == null) return 0;
+
+        //calculates depth both sides of the tree
+        int leftDepth = maxDepth(root.left);
+        int rightDepth = maxDepth(root.right);
+
+        //return the larger depth
+        return 1 + Math.max(leftDepth, rightDepth);
     }
 }
